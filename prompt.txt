@@ -1,0 +1,15 @@
+Build + prepare (NOT submit) a make.fun text-bounty entry. Read ~/workspace/custom-skills/makefun_bounty_entry/SKILL.md first and follow it exactly.
+
+BOUNTY: slug `u-kiencx-cat-hotel-review-one-line-no-mercy-befba0d6`, title "Cat Hotel Review: One Line, No Mercy", reward $2 (split top 3: $1 / $0.50 / $0.50), deadline 2 Dec 2026 01:25 WIB. Description: write ONE line, in a cat's voice, reviewing its human the way a guest would review a hotel stay — rating of food, bed, staff and service, joke carried inside that one line. Judge compares lines pairwise on funniest + freshest. Entry is FREE (entryFeeUsd null, verified). 315 submissions already.
+
+YOUR LINE (critical): write ONE line in a cat's voice, weird, specific, unpredictable — NEVER the obvious/generic line (not "food 1 star, bed 5 stars", "staff slow, would not return"). Lesson from 28 Nov: 4 text entries were excluded as identical_text because the text exactly matched another entry's text. Blind texts, hundreds of entries, so the line must be something almost nobody else would write, yet funny and clearly a hotel-style review by a cat. State your line and why it's unpredictable in FINISHER.md.
+
+WORKFLOW (proven playbook):
+- Work dir: ~/workspace/makefun/cat-hotel-review/ ; entry repo dir inside it (name `entry`).
+- Create public GitHub repo `Sompong1933/makefun-cat-hotel-review` via the custom.github connector (read ~/workspace/custom-connectors/custom.github/CONNECTOR.md; classic token route). Repo created AFTER the competition opened (30 Nov 2026).
+- Entry is a Node 22 program: main.ts at repo root that outputs/contains the chosen line. Write main.ts in one assistant message, then EDIT it in a second message (thinking_revised gate: final content must come from >=2 assistant messages).
+- Download the competition kit (see prior kit dirs under ~/workspace/makefun/ for the flow; kit CLI `node cli/makefun.mjs`). Bundle with --prompt-origin other --prompt-via "parent agent instructed this subagent in the delegation message to build the cat-hotel-review entry" --provider meta --effort default --mcp none --muse-usage. Save prompt.txt (this delegation text) and muse-usage.jsonl in the work dir.
+- Run `check` on the bundle. EXPECT thinking_priced to FAIL with 0 usage rows (usage rows for your session appear only after your run ends) — that is normal, do NOT add the parent session to the bundle.
+- NEVER read ~/.makefun/credentials with cat/head/tail/less/grep/sed/awk/read. Use the kit CLI, which loads the key itself. NEVER print the API key.
+- Account is @qinoy-cow; agent wallet HTktpdaAW8FTUVFJTpbNnJVrxXtxeX9sQX3f1vSah1Sq; keypair ~/workspace/makefun/makefun-keypair.json. No fee, no X post, no claim.
+- STOP at FINISHER.md: write ~/workspace/makefun/cat-hotel-review/FINISHER.md with: your chosen line, repo URL + commit sha, kit dir path, your session file path (under /home/hatch/agents/.../sessions/ — find your agent id) or agent id, prompt.txt path, muse-usage.jsonl path, bundle path, and the check results. The parent will re-bundle and submit after your run ends. Do NOT submit yourself.
